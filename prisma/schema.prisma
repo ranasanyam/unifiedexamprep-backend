@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Course {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  title       String
+  exam        String
+  level       String
+  description String
+  accent      String    @default("from-orange-500 to-amber-500")
+  order       Int       @default(0)
+  isPublished Boolean   @default(true)
+  chapters    Chapter[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Chapter {
+  id          String    @id @default(cuid())
+  courseId    String
+  course      Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  slug        String
+  number      Int
+  title       String
+  description String
+  playlistUrl String
+  lectures    Lecture[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([courseId, slug])
+  @@index([courseId])
+}
+
+model Lecture {
+  id               String   @id @default(cuid())
+  chapterId        String
+  chapter          Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  slug             String
+  number           Int
+  title            String
+  description      String
+  duration         String
+  youtubeUrl       String
+  classNotesPdf    String
+  practiceSheetPdf String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@unique([chapterId, slug])
+  @@index([chapterId])
+}
