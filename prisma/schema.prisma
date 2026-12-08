@@ -56,3 +56,18 @@ model Lecture {
   @@unique([chapterId, slug])
   @@index([chapterId])
 }
+
+enum Role {
+  ADMIN
+  FACULTY
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(FACULTY)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
